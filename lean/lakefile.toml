@@ -1,0 +1,6 @@
+name = "VeilFlap"
+version = "1.0.0"
+defaultTargets = ["VeilFlap"]
+
+[[lean_lib]]
+name = "VeilFlap"

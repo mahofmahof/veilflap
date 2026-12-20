@@ -1,0 +1,33 @@
+name: Verify VeilFlap
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+      - run: forge fmt --check
+      - run: forge test -vv
+  proofs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake build 2>&1 | tee lean-build.log
+        shell: bash
+      - run: '! grep -qi warning lean-build.log'
+      - name: Audit theorem dependencies
+        run: |
+          lake env lean Audit.lean | tee lean-audit.log
+          test "$(grep -Ec 'depends on axioms: \[propext(, Quot.sound)?\]$' lean-audit.log)" = 6
+        shell: bash

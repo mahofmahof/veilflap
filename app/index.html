@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VeilFlap: a sealed-bid, uniform-price launch gate for BNB Smart Chain.">
+<title>VeilFlap — Sealed-bid launch gate</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#121215;--raised:#18181b;--line:#27272a;--gold:#f0b90b;--green:#10b981;--red:#ef4444;--muted:#a1a1aa;--text:#fafafa;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,-apple-system,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 var(--sans)}a{color:inherit;text-underline-offset:4px}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1220px,calc(100% - 64px));margin:auto}.top{border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;gap:10px;align-items:center;font-weight:750;font-size:18px;text-decoration:none;letter-spacing:-.5px}.logo{width:32px;height:32px;display:grid;place-items:center;border:1px solid #735a12;background:#211b0d;color:var(--gold);border-radius:8px}.navlinks{display:flex;gap:26px;color:var(--muted)}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--text)}.badge,.tag{display:inline-flex;align-items:center;gap:7px;font:11px var(--mono);border:1px solid var(--line);border-radius:50px;padding:7px 10px;white-space:nowrap}.tag{color:var(--gold);background:#201a09;border-color:#45370e}.dot{width:6px;height:6px;border-radius:50%;background:currentColor}.green{color:var(--green)}.gold{color:var(--gold)}.muted{color:var(--muted)}.mono,code,input{font-family:var(--mono)}.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 83% 65%,#25200c 0%,transparent 53%)}.hero .wrap{min-height:327px;display:flex;align-items:center;position:relative}.hero-copy{padding:46px 0;z-index:1}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5vw,68px);line-height:1.02;letter-spacing:-.06em;margin:16px 0}h2{font-size:22px;line-height:1.2;letter-spacing:-.025em}h3{font-size:15px}.hero p{max-width:495px;color:var(--muted);font-size:15px}.art{position:absolute;width:50%;max-width:620px;right:0;top:0;height:100%;pointer-events:none}.section{padding:32px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.eyebrow{font:11px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}.switch{display:flex;border:1px solid var(--line);border-radius:8px;padding:4px;background:var(--card);flex-shrink:0}.switch button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:5px;padding:6px 11px;font-size:12px;white-space:nowrap}.switch button[aria-pressed=true]{background:var(--raised);color:var(--text);border-color:#343438}.steps{list-style:none;margin:0 0 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0}.steps li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:11px 12px;font-size:12px;color:var(--muted)}.steps li span{color:inherit;font:11px var(--mono);border:1px solid var(--line);padding:4px 5px;border-radius:4px}.steps li[aria-current=step]{color:var(--gold);border-color:#614c10;background:#1a160c}.steps li.done{color:var(--green)}.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:14px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px;min-width:0}.card h3{margin-bottom:6px}.card p{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:15px 0}.stat{padding:10px;background:var(--raised);min-width:0}.stat span{display:block;color:var(--muted);font:10px var(--mono);text-transform:uppercase}.stat output{display:block;color:var(--text);font:13px var(--mono);overflow-wrap:anywhere;margin-top:4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.full{grid-column:1/-1}label{display:block;font-weight:600;font-size:12px}input{display:block;width:100%;min-width:0;background:var(--bg);border:1px solid #303035;color:var(--text);border-radius:6px;padding:8px 9px;margin-top:4px}input:disabled{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{background:var(--raised);border:1px solid #343438;color:var(--text);border-radius:6px;padding:8px 12px;font-weight:650;font-size:12px}.btn:hover:not(:disabled){border-color:#777}.primary{background:var(--gold);border-color:var(--gold);color:#141006}.primary:hover:not(:disabled){background:#ffcf33;border-color:#ffcf33}.status{padding-top:10px;overflow-wrap:anywhere}.status.err{color:#ff7474}.kv{margin:12px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:11px;display:grid;gap:6px;font:12px/1.5 var(--mono)}.kv div{display:grid;grid-template-columns:97px minmax(0,1fr);gap:8px}.kv span{color:var(--muted)}.kv output{overflow-wrap:anywhere}.stack{display:grid;gap:14px}.inspect-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.micro{margin-top:9px}.divider{border-top:1px solid var(--line)}.proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.proof-grid details{padding:13px 15px;border-radius:8px;border:1px solid var(--line);background:var(--card)}summary{cursor:pointer;overflow-wrap:anywhere}.proof-grid p{color:var(--muted);margin-top:7px}.proof-grid code{color:var(--gold)}.addresses{margin-top:18px}.addresses .kv div{grid-template-columns:minmax(130px,1fr) minmax(0,2fr)}footer{padding:20px 0 30px;border-top:1px solid var(--line);color:var(--muted);font:12px var(--mono)}.live-config{margin-bottom:14px}.live-config .fields{grid-template-columns:3fr 1fr}.tx{display:inline-block;margin-top:7px;color:var(--gold)}@media(max-width:820px){.art{opacity:.43;right:-10%;width:67%}.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 36px)}}@media(max-width:510px){.hero .wrap{min-height:275px}.hero-copy{padding:36px 0}.hero p{font-size:13px}.navlinks{display:none}.steps{grid-template-columns:1fr 1fr}.switch button{padding:6px 7px}.sectionhead{align-items:flex-start}#proofs .sectionhead{flex-wrap:wrap}.proof-grid{grid-template-columns:1fr}.card{padding:14px}.addresses .kv div{grid-template-columns:1fr;gap:1px}.art{right:-28%;width:90%}}
+</style>
+</head>
+<body id="top">
+<header class="top"><div class="wrap nav"><a class="brand" href="#top"><span class="logo" aria-hidden="true">◈</span>VeilFlap</a><nav class="navlinks" aria-label="Main navigation"><a href="#console">Auction</a><a href="#proofs">Proofs</a><a href="#flap">Flap addresses</a></nav><span class="badge"><span class="dot gold"></span>BNB TESTNET · 97</span></div></header>
+<section class="hero"><div class="wrap"><div class="hero-copy"><span class="tag"><span class="dot"></span> FLAP TRACK / SEALED-BID LAUNCH GATE</span><h1>Seal the bid.<br><span class="gold">Clear at one price.</span></h1><p>Every bidder posts the same deposit. Once bids are revealed, deterministic settlement sets one price for every winning lot.</p></div>
+<svg class="art" viewBox="0 0 600 320" aria-hidden="true"><defs><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" fill="none" stroke="#a382262f"/></pattern><radialGradient id="fade"><stop offset="0" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="vignette"><rect width="600" height="320" fill="url(#fade)"/></mask><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#f0b90b" stop-opacity=".28"/><stop offset="1" stop-color="#f0b90b" stop-opacity=".02"/></linearGradient></defs><rect width="600" height="320" fill="url(#grid)" mask="url(#vignette)"/><g transform="translate(323 158)" fill="none"><circle r="118" stroke="#483a16" stroke-dasharray="3 7"/><circle r="96" stroke="#453712"/><circle r="140" stroke="#403417" stroke-dasharray="60 24 2 24"/><path d="M0 -76L108 -22L0 33L-108 -22Z" fill="url(#metal)" stroke="#f0b90b" stroke-width="1.5"/><path d="M-108 -22v49L0 83l108-56v-49M0 33v50" stroke="#a1781a"/><path d="M0 -57l70 35L0 14l-70-36Z" stroke="#f0b90b" stroke-opacity=".55"/><path d="M-15 -20v17l15 8 15-8v-17M-8 -23v-7a8 8 0 0116 0v7m-8 0l15 3-15 8-15-8z" stroke="#f0b90b" stroke-width="2"/><circle cx="-118" cy="0" r="3" fill="#f0b90b"/><circle cx="118" cy="0" r="3" fill="#f0b90b"/></g><g fill="#aa913f" font-size="10" font-family="monospace"><text x="460" y="98">01 / COMMIT</text><text x="112" y="245">04 / CLAIM</text><text x="453" y="248">CHAIN 097</text></g></svg>
+</div></section>
+<main class="wrap">
+<section class="section" id="console"><div class="sectionhead"><div><div class="eyebrow">01 / Interactive console</div><h2>Auction workspace</h2></div><div class="switch" aria-label="Auction mode"><button id="previewTab" aria-pressed="true">Preview</button><button id="liveTab" aria-pressed="false">Live testnet</button></div></div>
+<div class="card live-config" id="liveConfig" hidden><h3>Connect a deployed gate</h3><p>Use your own VeilFlapGate address (not a Flap Portal address). Confirm you trust the deployment before sending testnet BNB.</p><div class="fields"><label>Gate address<input id="gateAddress" placeholder="0x…" autocomplete="off" spellcheck="false"></label><label>Launch ID<input id="launchId" value="1" inputmode="numeric"></label></div><div class="actions"><button class="btn primary" id="connect">Connect MetaMask</button><button class="btn" id="refresh">Read launch</button></div></div>
+<ol class="steps" id="steps"><li aria-current="step"><span>01</span> Uniform Commit</li><li><span>02</span> Reveal</li><li><span>03</span> Clearing &amp; Graduation</li><li><span>04</span> Claim &amp; Refund</li></ol>
+<div class="grid"><article class="card"><div class="eyebrow" id="context">Wallet-free simulation</div><h3 id="phaseTitle">Commit your sealed bid</h3><p id="phaseInfo">Pick a price and lot count. Only your commitment and the uniform deposit are published.</p><p class="mono micro" id="deadline" hidden></p><div class="stats"><div class="stat"><span>Deposit</span><output id="deposit">0.01 tBNB</output></div><div class="stat"><span>Reserve / lot</span><output id="reserve">0.001 tBNB</output></div><div class="stat"><span>Supply / cap</span><output id="limits">5 / 3 lots</output></div></div>
+<div class="fields" id="bidFields"><label>Bid price (tBNB / lot)<input id="price" value="0.003" inputmode="decimal"></label><label>Quantity (lots)<input id="quantity" value="3" inputmode="numeric"></label><label class="full">Token delivery address<input id="recipient" value="0x0000000000000000000000000000000000000500" autocomplete="off" spellcheck="false"></label></div>
+<div class="actions"><button class="btn primary" id="primary">Create sealed commit</button><button class="btn" id="secondary" hidden></button><button class="btn" id="graduate" hidden>Release quote / graduate</button><button class="btn" id="reset">Reset preview</button></div><p id="status" class="status" role="status" aria-live="polite">Includes two simulated competing bids. No transactions are sent.</p><a class="tx" id="tx" target="_blank" rel="noopener noreferrer" hidden>View transaction ↗</a></article>
+<div class="stack"><article class="card"><div class="inspect-head"><div><div class="eyebrow">Public vs. private</div><h3>Anti-sniper mempool view</h3></div><div class="switch" aria-label="Mempool view"><button id="publicView" aria-pressed="true">Observer</button><button id="privateView" aria-pressed="false">Your bid</button></div></div><div class="kv" id="mempool"></div><p class="micro" id="mempoolNote">The deposit is identical for each bidder. Sender, gas and timing are still public.</p></article>
+<article class="card"><div class="eyebrow">Settlement ledger</div><h3>Allocation &amp; quote</h3><div class="kv" id="ledger"></div><p class="micro" id="ledgerNote">Rank by price, then by numeric bidder address. The last filled bid sets the price if supply sells out; otherwise the reserve applies.</p></article></div></div></section>
+<section class="section divider" id="proofs"><div class="sectionhead"><div><div class="eyebrow">02 / Verification</div><h2>Machine-checked invariants</h2></div><span class="badge green"><span class="dot"></span>LEAN 4 · 0 SORRY · 0 CUSTOM AXIOMS</span></div>
+<div class="proof-grid"><details><summary><code>clearing_price_uniform</code></summary><p>For any positive fill, dividing the amount paid by the number of lots returns the shared clearing price.</p></details><details><summary><code>refund_conservation</code></summary><p>For each affordable fill, payment plus refund equals its deposit exactly.</p></details><details><summary><code>pool_solvency</code></summary><p>Payments and refunds across the settled list sum to all deposits. The model also derives affordability for valid, ranked bids.</p></details><details><summary><code>cap_invariant</code></summary><p>Every fill respects the wallet cap; the sum of all fills cannot exceed inventory.</p></details><details><summary><code>no_double_claim</code></summary><p>A successful claim marks the position claimed. Retrying returns an error and leaves balances unchanged.</p></details></div><p class="muted micro">Proofs cover a Lean model of the auction arithmetic and claim transition, not the compiled EVM bytecode.</p>
+<article class="card addresses" id="flap"><div class="eyebrow">03 / Canonical Flap references</div><h3>Flap contracts</h3><p>The canonical Pool Launch Portal does not implement VeilFlap's adapter ABI. Preview simulates the hook; live mode uses the adapter or escrow configured at launch creation.</p><div class="kv" id="flapAddresses"></div></article></section>
+</main><footer><div class="wrap">VEILFLAP / BNB SMART CHAIN TESTNET / CHAIN 97</div></footer>
+<script type="module">
+import {AbiCoder, BrowserProvider, Contract, ZeroAddress, formatEther, getAddress, hexlify, keccak256, parseEther} from './vendor/ethers.min.js';
+const $ = id => document.getElementById(id);
+const abi = [
+ 'function launchConfig(uint256) view returns ((address token,address adapter,address liquidityReceiver,uint64 commitDeadline,uint64 revealDeadline,uint256 uniformDeposit,uint256 minPrice,uint256 totalSupply,uint256 maxAllocationPerWallet,uint256 unitsPerLot))',
+ 'function launchStatus(uint256) view returns (uint8 current,uint256 commits,uint256 reveals,uint256 price,uint256 sold,uint256 raised,bool quoteReleased)',
+ 'function bids(uint256,address) view returns (bytes32 commitment,bool revealed,bool claimed,uint256 bidPrice,uint256 quantity,address stealthRecipient,uint256 filledQty)',
+ 'function quoteClearing(uint256) view returns (uint256 price,uint256 sold,uint256 raised)',
+ 'function commit(uint256,bytes32) payable','function reveal(uint256,uint256,uint256,bytes32,address)',
+ 'function settle(uint256,uint256)','function claim(uint256,address)','function reclaimUnrevealed(uint256)','function graduate(uint256)'
+];
+const canonical = {
+ 'Pool Launch Portal':'0x000042108465206185A077Edc3F3fd2b49060000',
+ 'VaultPortal (Testnet)':'0x027e3704fC5C16522e9393d04C60A3ac5c0d775f',
+ 'TokenLocker':'0x0000A8B6741441BB4Ba0DFE313a2bc7b2Cf10000',
+ 'TokenRegistry':'0x0000e9f9F5e469f0EEC27F192B4DdDE04D4c0000'
+};
+const EXPLORER='https://testnet.bscscan.com';
+const fakeGate='0x0000000000000000000000000000000000009000', fakeBidder='0x0000000000000000000000000000000000000100';
+const demoRecipient='0x0000000000000000000000000000000000000500';
+const demo={uniformDeposit:parseEther('0.01'),minPrice:parseEther('0.001'),totalSupply:5n,maxAllocationPerWallet:3n};
+const blank=()=>({step:0,bid:null,quote:null,claimed:false,released:false});
+let mode='preview', sim=blank(), live=null, priv=false, busy=false;
+const fmt=x=>`${formatEther(x)} tBNB`;
+const short=x=>`${x.slice(0,8)}…${x.slice(-4)}`;
+const def=(value, label, href)=>{const row=document.createElement('div'), k=document.createElement('span'), v=document.createElement(href?'a':'output');k.textContent=label;v.textContent=value;if(href){v.href=href;v.target='_blank';v.rel='noopener noreferrer';}row.append(k,v);return row;};
+function rows(root, items){$(root).replaceChildren(...items.map(([k,v,href])=>def(v,k,href)));}
+rows('flapAddresses',Object.entries(canonical).map(([k,v])=>[k,v,`${EXPLORER}/address/${v}`]));
+const encoder=AbiCoder.defaultAbiCoder();
+function commitHash({id,gate,bidder}, bid){return keccak256(encoder.encode(
+ ['uint256','uint256','uint256','bytes32','address','address','uint256','address'],
+ [id,bid.price,bid.qty,bid.salt,bid.recipient,bidder,97n,gate]));}
+function readBid(c, gate){
+ const price=parseEther($('price').value.trim());
+ const amount=$('quantity').value.trim();
+ if(!/^\d+$/.test(amount))throw Error('Quantity must be a whole number.');
+ const qty=BigInt(amount), recipient=getAddress($('recipient').value.trim());
+ if(price<c.minPrice||qty<=0n||qty>c.maxAllocationPerWallet||price*qty>c.uniformDeposit)throw Error('Bid must meet reserve, lot cap and deposit coverage.');
+ if(recipient===ZeroAddress||recipient===gate)throw Error('Enter a valid independent token delivery address.');
+ return {price,qty,recipient,salt:hexlify(crypto.getRandomValues(new Uint8Array(32)))};
+}
+function clearing(bid){
+ const ranked=[{price:parseEther('0.002'),qty:3n,bidder:'0x0000000000000000000000000000000000000200'},
+ {price:parseEther('0.0015'),qty:2n,bidder:'0x0000000000000000000000000000000000000300'},
+ {...bid,bidder:fakeBidder}];
+ ranked.sort((a,b)=>a.price===b.price?(BigInt(a.bidder)<BigInt(b.bidder)?-1:1):(a.price>b.price?-1:1));
+ let remaining=demo.totalSupply, price=demo.minPrice, fill=0n;
+ for(const x of ranked){if(!remaining)break;const f=x.qty<remaining?x.qty:remaining;remaining-=f;if(x.bidder===fakeBidder)fill=f;if(!remaining)price=x.price;}
+ const sold=demo.totalSupply-remaining;
+ return {price,sold,raised:price*sold,fill};
+}
+function text(id,value){$(id).textContent=value;}
+function say(message,error=false){text('status',message);$('status').classList.toggle('err',error);}
+function button(id,label,enabled=true){$(id).hidden=!label;$(id).disabled=!enabled||busy;if(label)text(id,label);}
+const titles=['Commit your sealed bid','Reveal your bid','Settle at one clearing price','Claim tokens and refund'];
+const hints=['Pick a price and lot count. Only your commitment and the uniform deposit are published.',
+ 'Reveal the original bid and salt. Price, quantity and the delivery address become public.',
+ 'Anyone can settle after reveal closes. The gate rejects a clearing price that differs from its computed quote.',
+ 'Tokens go to the revealed delivery address; the exact excess deposit returns to the bidder.'];
+function render(){
+ const p=mode==='preview', c=p?demo:live?.config, step=p?sim.step:Number(live?.state.current??0n);
+ const bid=p?sim.bid:live?.secret, chainBid=p?null:live?.bid, exists=!!(p?bid:chainBid&&!/^0x0+$/.test(chainBid.commitment));
+ const revealed=p?step>=2:!!chainBid?.revealed, claimed=p?sim.claimed:!!chainBid?.claimed;
+ $('previewTab').setAttribute('aria-pressed',p);$('liveTab').setAttribute('aria-pressed',!p);$('liveConfig').hidden=p;
+ $('gateAddress').disabled=busy;$('launchId').disabled=busy;$('connect').disabled=busy;$('refresh').disabled=busy;
+ text('context',p?'Wallet-free simulation':live?`${short(live.bidder)} · Launch #${live.id}`:'BNB Smart Chain testnet');
+ text('phaseTitle',titles[step]);text('phaseInfo',hints[step]);
+ $('deadline').hidden=p||!live||step>=2;
+ if(!$('deadline').hidden){
+  const deadline=new Date(Number(step===0?c.commitDeadline:c.revealDeadline)*1000);
+  text('deadline',`Closes: ${Number.isNaN(deadline.getTime())?'invalid deadline':deadline.toISOString().replace('T',' ').slice(0,19)+' UTC'} · Read launch to refresh`);
+ }
+ text('deposit',c?fmt(c.uniformDeposit):'—');text('reserve',c?fmt(c.minPrice):'—');
+ text('limits',c?`${c.totalSupply} / ${c.maxAllocationPerWallet} lots`:'—');
+ [...$('steps').children].forEach((el,i)=>{el.classList.toggle('done',i<step);if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+ $('bidFields').hidden=step!==0;
+ for(const id of ['price','quantity','recipient'])$(id).disabled=busy||(!p&&(!live||exists));
+ button('reset',p?'Reset preview':'');
+ button('secondary',p&&step===0&&exists?'Close commit window':'');
+ const action=p?['Create sealed commit','Reveal bid & close window','Settle auction','Claim & refund'][step]:
+  ['Submit uniform commit','Reveal saved bid','Settle on testnet',revealed?'Claim & refund':'Reclaim deposit'][step];
+ button('primary',action,p?(step===0?!exists:step===3?!claimed:true):!!live&&[!exists,exists&&!revealed&&!!bid,true,exists&&!claimed][step]);
+ const quote=p?sim.quote:live?.quote, settled=step===3;
+ const released=p?sim.released:!!live?.state.quoteReleased;
+ button('graduate',settled&&quote?.raised&&!released?(p?'Simulate Flap hook':live.config.adapter===ZeroAddress?'Release quote escrow':'Call graduation adapter'):'');
+ for(const [id,v] of [['publicView',!priv],['privateView',priv]])$(id).setAttribute('aria-pressed',v);
+ const hash=p?bid?.hash:exists?chainBid.commitment:undefined;
+ const actual=bid??(revealed?{price:chainBid.bidPrice,qty:chainBid.quantity,recipient:chainBid.stealthRecipient}:null);
+ rows('mempool',priv?[
+  ['Bid price',actual?fmt(actual.price):'—'],['Lots',actual?String(actual.qty):'—'],['Delivery',actual?.recipient??'—'],
+  ['Visibility',revealed?'Public after reveal':'Local until revealed']
+ ]:[['Sender',p?fakeBidder:live?.bidder??'—'],['Value',c?fmt(c.uniformDeposit):'—'],['Commitment',hash??'—'],['Terms',revealed?'Public in reveal calldata':'Not in the commit transaction']]);
+ text('mempoolNote',revealed?'Reveal calldata links bidder and delivery address. This is not on-chain anonymity.':'The deposit is identical for each bidder. Sender, gas and timing are still public.');
+ const fill=settled&&(p||exists)?p?quote?.fill:chainBid.filledQty:undefined;
+ rows('ledger',[
+  ['Price',quote?fmt(quote.price):'Pending'],['Lots sold',quote?String(quote.sold):'Pending'],['Total quote',quote?fmt(quote.raised):'Pending'],
+  ['Your fill',fill===undefined?'—':`${fill} lots`],['Your refund',fill===undefined?'—':fmt(c.uniformDeposit-fill*quote.price)],
+  ['Graduation',released?(p?'Mock hook complete':'Quote released'):settled?(quote?.raised?'Proceeds in escrow':'No proceeds'):'Pending']]);
+ text('ledgerNote',claimed?'Claim complete. Retrying the claim is rejected.':'Rank by price, then by numeric bidder address. The last filled bid sets the price if supply sells out; otherwise the reserve applies.');
+}
+function change(next){if(busy||mode===next)return;mode=next;priv=false;live=null;$('tx').hidden=true;$('recipient').value=mode==='preview'?(sim.bid?.recipient??demoRecipient):'';say(mode==='preview'?'No transactions are sent.':'Enter the deployment address and connect on chain 97. Keep this browser profile until you reveal.');render();}
+$('previewTab').onclick=()=>change('preview');$('liveTab').onclick=()=>change('live');
+$('publicView').onclick=()=>{priv=false;render();};$('privateView').onclick=()=>{priv=true;render();};
+$('reset').onclick=()=>{sim=blank();priv=false;$('price').value='0.003';$('quantity').value='3';$('recipient').value=demoRecipient;say('Includes two simulated competing bids. No transactions are sent.');render();};
+$('secondary').onclick=()=>{sim.step=1;say('Commit window closed in preview. Reveals can now be submitted.');render();};
+function storageKey(l){return `veilflap:v1:97:${l.gate.toLowerCase()}:${l.id}:${l.bidder.toLowerCase()}`;}
+function saved(l){try{
+ const hash=l.bid.commitment;
+ if(/^0x0+$/.test(hash))return null;
+ const s=JSON.parse(localStorage.getItem(`${storageKey(l)}:${hash}`));
+ const secret=s?{...s,price:BigInt(s.price),qty:BigInt(s.qty)}:null;
+ return secret&&commitHash(l,secret)===hash?secret:null;
+ }catch{return null;}}
+function save(l,b,hash){
+ // Separate each pending hash so a retry or another tab cannot overwrite the mined bid's preimage.
+ localStorage.setItem(`${storageKey(l)}:${hash}`,JSON.stringify({...b,price:String(b.price),qty:String(b.qty)}));
+}
+async function connect(){
+ if(!window.ethereum)throw Error('No injected wallet found. Open this page with MetaMask, or use Preview.');
+ if(await window.ethereum.request({method:'eth_chainId'})!=='0x61'){
+  try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x61'}]});}
+  catch(e){if(Number(e.code)!==4902)throw e;await window.ethereum.request({method:'wallet_addEthereumChain',params:[{chainId:'0x61',chainName:'BNB Smart Chain Testnet',nativeCurrency:{name:'Testnet BNB',symbol:'tBNB',decimals:18},rpcUrls:['https://data-seed-prebsc-1-s1.bnbchain.org:8545'],blockExplorerUrls:[EXPLORER]}]});}
+ }
+ await window.ethereum.request({method:'eth_requestAccounts'});
+ return loadLive();
+}
+async function loadLive(){
+ const provider=new BrowserProvider(window.ethereum), network=await provider.getNetwork();
+ if(network.chainId!==97n)throw Error('Switch to BNB Smart Chain Testnet (97).');
+ const gate=getAddress($('gateAddress').value.trim()), id=BigInt($('launchId').value.trim());
+ if(id<=0n)throw Error('Enter a positive launch ID.');
+ if((await provider.getCode(gate))==='0x')throw Error('No contract at this address on chain 97.');
+ const signer=await provider.getSigner(), bidder=await signer.getAddress(), contract=new Contract(gate,abi,signer);
+ const blockTag=await provider.getBlockNumber();
+ const [config,state,bid]=await Promise.all([contract.launchConfig(id,{blockTag}),contract.launchStatus(id,{blockTag}),contract.bids(id,bidder,{blockTag})]);
+ const l={gate,id,bidder,contract,config,state,bid};
+ l.secret=saved(l);
+ if(state.current>=2n)l.quote=await contract.quoteClearing(id,{blockTag});
+ live=l;return l;
+}
+async function act(fn){if(busy)return;busy=true;render();try{await fn();}catch(e){say(e.shortMessage||e.message||String(e),true);}finally{busy=false;render();}}
+function invalidate(){if(mode==='live'&&!busy){live=null;$('tx').hidden=true;say('Read the launch to refresh the wallet and deployment context.');render();}}
+$('gateAddress').oninput=invalidate;$('launchId').oninput=invalidate;
+window.ethereum?.on?.('chainChanged',invalidate);window.ethereum?.on?.('accountsChanged',invalidate);
+$('connect').onclick=()=>act(async()=>{live=null;await connect();say('Connected. Bid preimages are saved unencrypted in this browser. Do not clear site data before revealing.');});
+$('refresh').onclick=()=>act(async()=>{live=null;if(!window.ethereum)throw Error('No injected wallet found.');await loadLive();say('Launch state refreshed.');});
+async function send(txPromise,l){
+ const tx=await txPromise;$('tx').href=`${EXPLORER}/tx/${tx.hash}`;$('tx').hidden=false;say(`Submitted ${short(tx.hash)}; waiting for confirmation.`);
+ await tx.wait();say('Transaction confirmed.');
+ if(l!==live)return;
+ try{await loadLive();}catch{live=null;say('Transaction confirmed. Read the launch again to refresh.');}
+}
+$('primary').onclick=()=>act(async()=>{
+ if(mode==='preview'){
+  if(sim.step===0){sim.bid=readBid(demo,fakeGate);sim.bid.hash=commitHash({id:1n,gate:fakeGate,bidder:fakeBidder},sim.bid);say('Commit sealed locally. Inspect the observer view, then close the commit window.');}
+  else if(sim.step===1){sim.step=2;say('Preview bid revealed. The simulated reveal window is now closed.');}
+  else if(sim.step===2){sim.quote=clearing(sim.bid);sim.step=3;say('Auction settled. Claims and mock graduation can proceed independently.');}
+  else {sim.claimed=true;say(`${sim.quote.fill} lots delivered to ${sim.bid.recipient}; ${fmt(demo.uniformDeposit-sim.quote.fill*sim.quote.price)} returned.`);}
+  return;
+ }
+ const before=live?.state.current;live=null;
+ const l=await loadLive(), {contract,id,bid,state}=l;
+ if(before!==state.current)throw Error('The auction phase changed. Review the updated action.');
+ if(state.current===0n){
+  if(!/^0x0+$/.test(bid.commitment))throw Error('This wallet already committed.');
+  const secret=readBid(l.config,l.gate), hash=commitHash(l,secret);save(l,secret,hash);l.secret=secret;
+  await send(contract.commit(id,hash,{value:l.config.uniformDeposit}),l);
+ }else if(state.current===1n){
+  if(!l.secret||bid.revealed)throw Error('No matching saved reveal, or already revealed.');
+  const {price,qty,salt,recipient}=l.secret;await send(contract.reveal(id,price,qty,salt,recipient),l);
+ }else if(state.current===2n){await send(contract.settle(id,l.quote.price),l);}
+ else if(bid.revealed){await send(contract.claim(id,l.bidder),l);}
+ else{await send(contract.reclaimUnrevealed(id),l);}
+});
+$('graduate').onclick=()=>act(async()=>{
+ if(mode==='preview'){sim.released=true;say(`Mock hook received ${fmt(sim.quote.raised)} for ${sim.quote.sold} lots. No real pool was created.`);}
+ else{live=null;const l=await loadLive();await send(l.contract.graduate(l.id),l);}
+});
+render();
+</script>
+</body></html>
