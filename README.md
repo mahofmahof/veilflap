@@ -8,6 +8,7 @@
   - `DemoToken`: [`0xcf1a722d42C2245B7E089240e085a40D6F20aaf1`](https://testnet.bscscan.com/address/0xcf1a722d42C2245B7E089240e085a40D6F20aaf1) (Deploy TX: [`0xf2e632b6...d964150ff`](https://testnet.bscscan.com/tx/0xf2e632b69d0410f4853a983827be8caf183ec079874d995fb5ae358d964150ff))
   - `MockFlapPortal`: [`0xAf8A5530a1F1D94538af127BCaD331138Dd3A21B`](https://testnet.bscscan.com/address/0xAf8A5530a1F1D94538af127BCaD331138Dd3A21B) (Deploy TX: [`0x9e584430...d42761148`](https://testnet.bscscan.com/tx/0x9e584430f8de8ff9c1bedf2b046db39f42d3e972f27595cb2594e4fd42761148))
   - Live `createLaunch()` (`Launch #1`, 7-day commit window): [`0x0cafb44b...cf50a876`](https://testnet.bscscan.com/tx/0x0cafb44bf0d1066648d7821576d0aba746aae4ccaca54e53e552cd23cf50a876)
+  - Live `commit()` (`Launch #1`, `0.01 tBNB` uniform deposit, block `149610814`, `status: 1`): [`0x088a91a7...23c95b6c5`](https://testnet.bscscan.com/tx/0x088a91a727ae63301fdf71a9c7a15db8f8ad9f8f4ebb57aad0f8e1d23c95b6c5)
 
 VeilFlap hides bid terms during commit, settles at a deterministic uniform price, and separates bidder refunds from quote graduation. The auction math and successful claim transition are machine-checked in Lean 4 (`6/6` theorems, `0 sorry`, `0` custom axioms); Foundry tests (`10/10` pass, including 512 fuzz runs) verify the Solidity implementation. Use **Preview** immediately or switch to **Live testnet** with the pre-filled BSC Testnet `97` gate address above.
 
