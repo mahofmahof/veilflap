@@ -2,7 +2,14 @@
 
 **Sealed-bid, uniform-price launch gate for Flap** · BNB Smart Chain Testnet (**97**) · BNB Chain Privacy Hackathon, Flap Track ($5,000).
 
-VeilFlap hides bid terms during commit, settles at a deterministic uniform price, and separates bidder refunds from quote graduation. The auction math and successful claim transition are machine-checked in Lean 4; Foundry tests the Solidity implementation. **No public VeilFlap deployment is bundled.** Use Preview immediately or deploy the demo and enter its address in Live testnet mode.
+- **Live Web App:** [https://mahofmahof.github.io/veilflap/](https://mahofmahof.github.io/veilflap/) *(supports both **Live BSC Testnet 97** with MetaMask and **Instant Preview Mode** without a wallet)*
+- **Live Deployed Contracts on BNB Smart Chain Testnet (Chain ID `97`):**
+  - `VeilFlapGate`: [`0xcFBEDa544766429A5062C1cb6C54C06a512f86b3`](https://testnet.bscscan.com/address/0xcFBEDa544766429A5062C1cb6C54C06a512f86b3) (Deploy TX: [`0x4ab9a52a...fea83de08`](https://testnet.bscscan.com/tx/0x4ab9a52a0df713139b718b19a8be4de81527f8a60d8e2177c2a5337fea83de08))
+  - `DemoToken`: [`0xcf1a722d42C2245B7E089240e085a40D6F20aaf1`](https://testnet.bscscan.com/address/0xcf1a722d42C2245B7E089240e085a40D6F20aaf1) (Deploy TX: [`0xf2e632b6...d964150ff`](https://testnet.bscscan.com/tx/0xf2e632b69d0410f4853a983827be8caf183ec079874d995fb5ae358d964150ff))
+  - `MockFlapPortal`: [`0xAf8A5530a1F1D94538af127BCaD331138Dd3A21B`](https://testnet.bscscan.com/address/0xAf8A5530a1F1D94538af127BCaD331138Dd3A21B) (Deploy TX: [`0x9e584430...d42761148`](https://testnet.bscscan.com/tx/0x9e584430f8de8ff9c1bedf2b046db39f42d3e972f27595cb2594e4fd42761148))
+  - Live `createLaunch()` (`Launch #1`, 7-day commit window): [`0x0cafb44b...cf50a876`](https://testnet.bscscan.com/tx/0x0cafb44bf0d1066648d7821576d0aba746aae4ccaca54e53e552cd23cf50a876)
+
+VeilFlap hides bid terms during commit, settles at a deterministic uniform price, and separates bidder refunds from quote graduation. The auction math and successful claim transition are machine-checked in Lean 4 (`6/6` theorems, `0 sorry`, `0` custom axioms); Foundry tests (`10/10` pass, including 512 fuzz runs) verify the Solidity implementation. Use **Preview** immediately or switch to **Live testnet** with the pre-filled BSC Testnet `97` gate address above.
 
 ## Try it
 
