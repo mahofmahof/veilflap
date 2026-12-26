@@ -131,4 +131,31 @@ theorem no_double_claim (price : Nat) (p : Position) (s s' : ClaimState)
     subst s'
     simp [claim, attemptClaim]
 
+/-- Every candidate clearing price respects the reserve, even before imposing sort order. -/
+theorem clearing_at_least_reserve (cap reserve supply : Nat) (bs : List Bid)
+    (valid : ∀ b ∈ bs, reserve ≤ b.price) : reserve ≤ clearing cap reserve supply bs := by
+  induction bs generalizing supply with
+  | nil => exact Nat.le_refl _
+  | cons b bs ih =>
+    simp only [clearing]
+    split
+    · exact Nat.le_refl _
+    · split
+      · exact valid b (by simp)
+      · exact ih _ (fun x hx => valid x (by simp [hx]))
+
+/-- A successful claim moves quote and lots without changing either modeled total. -/
+theorem claim_balance_conservation (price : Nat) (p : Position) (s s' : ClaimState)
+    (h : claim price p s = some s') :
+    s'.gateQuote + s'.bidderQuote = s.gateQuote + s.bidderQuote ∧
+      s'.gateLots + s'.recipientLots = s.gateLots + s.recipientLots := by
+  unfold claim at h
+  split at h
+  · contradiction
+  · rename_i hguard
+    injection h with eq
+    subst s'
+    simp only [Bool.or_eq_true, decide_eq_true_eq, not_or, Nat.not_lt] at hguard
+    constructor <;> dsimp <;> omega
+
 end VeilFlap

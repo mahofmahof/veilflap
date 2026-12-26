@@ -10,7 +10,13 @@
   - Live `createLaunch()` (`Launch #1`, 7-day commit window): [`0x0cafb44b...cf50a876`](https://testnet.bscscan.com/tx/0x0cafb44bf0d1066648d7821576d0aba746aae4ccaca54e53e552cd23cf50a876)
   - Live `commit()` (`Launch #1`, `0.01 tBNB` uniform deposit, block `149610814`, `status: 1`): [`0x088a91a7...23c95b6c5`](https://testnet.bscscan.com/tx/0x088a91a727ae63301fdf71a9c7a15db8f8ad9f8f4ebb57aad0f8e1d23c95b6c5)
 
-VeilFlap hides bid terms during commit, settles at a deterministic uniform price, and separates bidder refunds from quote graduation. The auction math and successful claim transition are machine-checked in Lean 4 (`6/6` theorems, `0 sorry`, `0` custom axioms); Foundry tests (`10/10` pass, including 512 fuzz runs) verify the Solidity implementation. Use **Preview** immediately or switch to **Live testnet** with the pre-filled BSC Testnet `97` gate address above.
+VeilFlap hides bid terms during commit, settles at a deterministic uniform price, and separates bidder refunds from quote graduation. The auction math and successful claim transition are machine-checked in Lean 4 (`8/8` audited theorems, `0 sorry`, `0` custom axioms); Foundry tests (`10/10` pass, including 512 fuzz runs) verify the Solidity implementation. Use **Preview** immediately or switch to **Live testnet** with the pre-filled BSC Testnet `97` gate address above.
+
+## Judge Guide (60 seconds)
+
+1. **0–15s · Run the demo.** Click **Run 15s Judge Demo** at the top of the app. See why a visible bid can be sniped, then watch a domain-separated hash seal the bid behind the same `0.01 tBNB` deposit as everyone else. Bid terms become public on reveal; sender and timing were never hidden.
+2. **15–35s · Check the math.** In **Preview**, compare **Observer** with **Your bid**, then reveal and settle. Your 3 lots clear at `0.002 tBNB` each: `0.01 − 3 × 0.002 = 0.004 tBNB` returned. The walkthrough does not change your auction workspace or send transactions.
+3. **35–60s · Verify what shipped.** See the chain-97 deployment and Launch #1 transactions above or read the gate in **Live testnet**. Compare the [Lean model](lean/VeilFlap/Spec.lean) and [SDK](sdk/) against the [gate](contracts/VeilFlapGate.sol). Bidder claims don't wait for graduation. The deployed mock demonstrates quote release only; it does not call Flap's canonical ABI or create a pool.
 
 ## Try it
 
@@ -21,6 +27,28 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Open `http://127.0.0.1:8765/app/`. In **Preview**, create a commit, compare **Observer** with **Your bid**, close the commit window, reveal, settle, then claim and simulate graduation in either order. The default preview fills 3 of your lots at `0.002 tBNB` and refunds `0.004 tBNB` from your `0.01 tBNB` deposit. No wallet, chain access, build step, or runtime CDN is needed. `app/vendor/` contains ethers 6.15.0 and its license.
 
 For GitHub Pages, select **GitHub Actions** as the Pages source and run **Publish VeilFlap demo**. The workflow publishes just `app/`.
+
+## `@veilflap/sdk`
+
+Zero runtime dependencies. Build from the checkout with Node 22: `cd sdk && npm ci && npm test`. The package is available locally via `npm pack` in `sdk/`; no registry publication is assumed.
+
+```ts
+import { calculateClearing, checkConservation } from '@veilflap/sdk';
+
+const quote = calculateClearing({
+  minPrice: 1_000_000_000_000_000n,
+  uniformDeposit: 10_000_000_000_000_000n,
+  totalSupply: 5n,
+  maxAllocationPerWallet: 3n,
+}, [
+  { bidder: '0x0000000000000000000000000000000000000100', reveal: { bidPrice: 3_000_000_000_000_000n, quantity: 3n } },
+  { bidder: '0x0000000000000000000000000000000000000200', reveal: { bidPrice: 2_000_000_000_000_000n, quantity: 3n } },
+]);
+console.log(quote.positions[0].refund); // 4000000000000000n wei
+console.log(checkConservation(quote)); // true
+```
+
+See the [SDK guide](sdk/README.md) for commitment payload validation, preimage encoding, and unrevealed deposits.
 
 ## Architecture
 
@@ -79,12 +107,15 @@ The script prints the Gate, DemoToken, mock adapter, and launch ID. In **Live te
 | `pool_solvency` | Sum of payments plus sum of refunds equals sum of deposits | Checked |
 | `cap_invariant` | Every fill is at most the wallet cap; aggregate fills are at most supply | Checked |
 | `no_double_claim` | Success sets `claimed`; a second claim returns `none` and leaves balances unchanged | Checked |
+| `settlement_solvency` | Valid, ranked reveals and unrevealed deposits conserve all quote | Checked |
+| `clearing_at_least_reserve` | The clearing price is never below reserve for valid reveals | Checked |
+| `claim_balance_conservation` | A successful claim preserves total quote and total lots | Checked |
 
 [`Spec.lean`](lean/VeilFlap/Spec.lean) mirrors the allocation recurrence, marginal-or-reserve price, accounting and atomic claim projection. [`Proofs.lean`](lean/VeilFlap/Proofs.lean) also proves that allocations from valid, price-ranked reveals can afford the actual clearing price, and derives `settlement_solvency` including unrevealed deposits (zero fill). The model assumes the input is ranked; it does not verify the Solidity sorting code, bytecode, chain or external contracts. Lean uses natural numbers; Solidity bounds deposit aggregation (`64 × uniformDeposit`) and inventory multiplication and validates bids with division before multiplication. Successful external calls are modeled atomically; Solidity tests exercise failures and retries.
 
 ```sh
 forge test -vv
-(cd lean && /root/.elan/bin/lake build && /root/.elan/bin/lake env lean Audit.lean)
+(cd lean && lake build && lake env lean Audit.lean)
 ```
 
 Verified with Foundry 1.5.1, Solidity 0.8.24, and Lean 4.30.0:
@@ -112,7 +143,7 @@ npx playwright install chromium
 GATE=0xYOUR_LOCAL_GATE_ADDRESS node script/browser-smoke.cjs
 ```
 
-The test uses an injected EIP-1193 shim backed by Anvil, not the MetaMask extension. It checks preview and mobile layout, then sends real local-chain transactions for commit, reveal, settlement, mock graduation and claim. Start fresh for each run.
+The test uses an injected EIP-1193 shim backed by Anvil, not the MetaMask extension. It checks timed and manual judge-demo navigation, Preview, mobile layout, and that the page makes no external requests. It then sends real local-chain transactions for commit, reveal, settlement, mock graduation and claim. Start fresh for each run.
 
 </details>
 

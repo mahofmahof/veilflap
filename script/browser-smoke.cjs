@@ -9,8 +9,25 @@ const page=await browser.newPage({viewport:{width:1440,height:1060}}), errors=[]
 page.on('pageerror',e=>errors.push(String(e)));
 await page.exposeFunction('anvilRPC', (method,params)=>rpc(method==='eth_requestAccounts'?'eth_accounts':method,params));
 await page.addInitScript(()=>{window.ethereum={request:({method,params=[]})=>window.anvilRPC(method,params),on(){}};});
+const appOrigin=new URL(rpcUrl);appOrigin.port='8765';
+const external=[];
+await page.route('**/*', route=>{
+ if(new URL(route.request().url()).origin===appOrigin.origin)return route.continue();
+ external.push(route.request().url());return route.abort();
+});
 await page.goto('http://127.0.0.1:8765/app/');
 const has=async(sel,str)=>page.waitForFunction(([a,b])=>document.querySelector(a).textContent.includes(b),[sel,str],{timeout:10000});
+await page.locator('#judgeRun').click();await has('#judgeSceneTitle','Public bids can be sniped');
+await has('#judgeSceneTitle','Seal the bid');
+assert.match(await page.locator('#judgeEvidence').innerText(),/0\.01 tBNB.*0x[a-f0-9]{64}/);
+await has('#judgeEvidence','3 lots @ 0.002 tBNB');
+await has('#judgeEvidence','0.004 tBNB refund');
+await page.waitForFunction(()=>document.querySelector('#judgePause').disabled);
+await page.locator('#judgeRun').click();await page.locator('#judgePause').click();
+await page.locator('#judgeNext').click();await has('#judgeSceneTitle','Seal the bid');
+await page.locator('#judgeBack').click();await has('#judgeSceneTitle','Public bids can be sniped');
+assert.equal(await page.locator('#judgeSteps [aria-current=step]').count(),1);
+await has('#phaseTitle','Commit your sealed bid');
 await page.locator('#primary').click();await has('#status','Commit sealed');
 assert.match(await page.locator('#mempool').innerText(),/0x[a-f0-9]{64}/);
 assert.doesNotMatch(await page.locator('#mempool').innerText(),/0\.003/);
@@ -37,6 +54,6 @@ await page.locator('#refresh').click();await has('#phaseTitle','Settle at one cl
 await page.locator('#primary').click();await has('#phaseTitle','Claim tokens and refund');await has('#ledger','0.007 tBNB');
 await page.locator('#graduate').click();await has('#ledger','Quote released');
 await page.locator('#primary').click();await has('#ledgerNote','Claim complete');
-assert.deepEqual(errors,[]);console.log('Chromium preview, 360px layout and chain-97 Anvil wallet flow: passed');
+assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log('Chromium judge autoplay/manual navigation, preview, 360px layout and chain-97 Anvil wallet flow: passed');
 }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
